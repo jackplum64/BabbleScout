@@ -1,10 +1,11 @@
 # Feature list
 
-"Mod" means BabbleRack 2.2.1. "Web app" means the final legacy release.
+"Mod" means BabbleRack 2.3.0. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
 - Ghost buildings on the board and a numbered plan panel
+- No priority to set: the solver decides what matters in each position
 - Ticks off steps as you follow a plan, and keeps it while you move, type or fight
 - Search deeper: 25 to 100 times as many moves, with progress
 - Weighs moving, swapping or deleting existing buildings, and bonus pads
