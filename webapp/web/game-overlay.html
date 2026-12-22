@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BabbleRack overlay</title>
+<link rel="stylesheet" href="game-overlay.css">
+</head>
+<body>
+<canvas id="heat" aria-hidden="true"></canvas>
+<svg id="lens" aria-hidden="true"></svg>
+<svg id="rings" aria-hidden="true"></svg>
+<div id="ghosts" aria-hidden="true"></div>
+<section id="panel" data-corner="tr" aria-live="polite">
+  <header><b>BabbleRack</b><span id="chip" class="chip off">Connecting</span><span id="controls"></span></header>
+  <p id="status"></p>
+  <div id="lenses" class="chips" aria-label="Lens"></div>
+  <p id="lensInfo"></p>
+  <div id="tabs" class="chips" aria-label="Plans"></div>
+  <div id="plan"></div>
+  <div id="tools"></div>
+  <div id="goals" class="chips" aria-label="Priority"></div>
+  <ul id="advice"></ul>
+</section>
+<script src="game-overlay.js"></script>
+</body>
+</html>

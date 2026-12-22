@@ -1,0 +1,68 @@
+# Feature list
+
+"Mod" means BabbleRack 2.1.1. "Web app" means the final legacy release.
+
+## Mod: planning
+- Finds turns from the live rack, board, resources, wave, relics, talents and drafts
+- Ghost buildings on the board and a numbered plan panel
+- Ticks off steps as you follow a plan, and keeps it while you move, type or fight
+- Search deeper: 25 to 100 times as many moves, with progress
+- Weighs moving, swapping or deleting existing buildings, and bonus pads
+- Follows the level's word, modifier, letter bag and enemy rules, with tips for rules it doesn't know
+- Values open quests and names the quest a step advances
+- Forecasts the next wave from the game's rules and protects harvesters on enemy paths
+- Advises whether to use the free rack reroll, and at which point in the turn
+
+## Mod: single plays
+- Ranks single words by role, with full numbers on hover
+- Defense ranked by damage needed to bring a building down
+- Support filtered to offensive or defensive auras
+
+## Mod: shop, rewards and levels
+- Rack and harvest upgrade values over the waves left, with "save for it" advice
+- Letter card scores for now and later, including when to reroll a card
+- Relic estimates for 21 of 113 relics, the game's text for the rest
+- Favorite and Avoid marks for relics, remembered
+- Major quest comparison, including which building should get the third modifier slot
+- Three suggested levels to unlock, and a recommended starting lineup
+
+## Mod: actions
+- Build and Play buttons for each step, and Play all
+- Move, swap, remove, or Delete + play, with checks before each action
+- Stop cancels pending steps
+- Autopilot for the rest of a level, with optional deep search (F5 stops it)
+
+## Mod: controls
+- Keys for shuffle, alphabetize and start wave
+- Toggle single plays, all advice, the plan panel and ghosts
+- Rebindable keys and draggable windows
+
+## Companion app
+- Runs: every recorded wave, with forecast against real result
+- Compare plans: solve a recorded position again with other settings
+- Experiments: thousands of simulated games to compare or train versions of the model
+- Model: change what the mod uses in the game
+- Works locally; recording can be turned off
+
+## Web app: reading the game
+- Watch a shared game window, upload or paste a screenshot, or take a photo
+- Rack and building-name recognition, with guesses marked for review
+- Perspective correction, grid alignment and terrain detection
+- Board editor for letters, obstacles, resources, enemy entries, bonus squares and modifiers
+- Undo
+
+## Web app: planning
+- Best turn with up to three plans and several priorities
+- Single plays ranked by role
+- Starting inventory for wave 1
+- Meta-word and next-turn setups
+- Wave forecast with targeting suggestions
+- Shop and reroll comparison, letter upgrade advice, relic draft comparison
+- Secret class tracking and current board forecast
+- Run settings for relics, talents, mastery and discovered word pairs
+- Game Director mode (optional)
+
+## Web app: other
+- Game overlay on macOS 14+ (Mac Watch)
+- Use from a phone on the same network
+- Screen reading runs in your browser; no account or API key

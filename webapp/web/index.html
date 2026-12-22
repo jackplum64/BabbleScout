@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BabbleRack | Towers of Babble board solver</title>
+<meta name="theme-color" content="#faedf2">
+<link rel="icon" href="blossom.svg" type="image/svg+xml">
+<script src="dev.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="overlays.css">
+<link rel="stylesheet" href="advisors.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="camera" viewBox="0 0 24 24"><path d="M2 8q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .2-1 2.2m0 3h.01"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M4 15 16 3q1-1 2 0l3 3q1 1 0 2L9 20l-6 1zM14 5l5 5"/></symbol>
+<symbol id="filter" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 17h10m5 0h3"/><circle cx="10" cy="6" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+<header><div class="shell bar">
+<div class="brand"><img src="blossom.svg" width="36" height="36" alt=""><span>Babble<span class="brand-end">Rack</span></span></div>
+<nav aria-label="Workspace"><a href="#rack">Your rack</a><a href="#turn">Best turn</a><a href="#single">Single plays</a></nav>
+<button id="about" class="text"><svg><use href="#help"/></svg>How it works</button>
+</div></header>
+<main class="shell">
+<section class="board">
+<div class="hero" id="drop">
+<div class="scanner">
+<span class="tagline">Towers of Babble companion</span>
+<h1 id="heroTitle">Link your game</h1>
+<p id="heroText">Start Towers of Babble with the mod installed. BabbleRack connects automatically. You can also share a window or upload a screenshot.</p>
+<div class="actions" id="heroActions">
+<button id="linkGame" class="primary" aria-describedby="message"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Link game</button>
+<button id="capture" hidden><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Watch window</button>
+<button id="take"><svg><use href="#camera"/></svg>Take photo</button>
+<button id="uploadBtn"><svg><use href="#upload"/></svg>Upload image</button>
+</div>
+<div id="gameBar" hidden>
+<b id="gameState" role="status">Linking…</b>
+<button id="pauseGame" type="button">Pause</button><button id="unlinkGame" type="button">Unlink</button>
+</div>
+<div id="liveBar" hidden>
+<div id="livePreview" aria-hidden="true"></div>
+<b id="liveState" role="status">Connecting…</b>
+<button id="retryLive" hidden>Try again</button>
+<button id="pauseLive">Pause</button><button id="stopLive">Stop sharing</button>
+</div>
+<div class="hint" id="message" role="status">You can also drop or paste a screenshot here.</div>
+<input hidden type="file" id="photo" accept="image/*" capture="environment">
+<input hidden type="file" id="file" accept="image/*">
+</div>
+<div class="arcade-art" aria-hidden="true"></div>
+</div>
+<div class="rack" id="rack">
+<div class="line"><h2>Your rack</h2><span class="badge" id="origin">Sample</span><div class="right">
+<button class="text" id="undo" hidden>Undo</button>
+<button class="text" id="change"><svg><use href="#edit"/></svg>Edit</button>
+<button class="text" id="clear">Clear</button></div></div>
+<div id="frame" hidden>
+<div class="photobox" id="photoBox"><canvas id="preview" aria-label="Game image with the scanned board and rack outlined"></canvas></div>
+<div class="line tools"><span class="hint" id="dragHint">Drag over the rack to rescan the letters.</span><label class="auto"><input id="auto" type="checkbox" checked> Auto-align</label><button id="align" class="text">Align grid</button><button class="text" id="reset">Rescan all</button><button id="remove" class="text">Remove</button></div>
+<div id="sight" hidden>
+<div class="view"><canvas id="zoom" aria-label="Enlarged board. Tap to inspect a square."></canvas></div>
+<div id="plays">
+<div class="line jump"><h2>Placement options</h2><button class="text" id="jumpTurn">Best turn ↓</button></div>
+<div class="hint" id="legend"></div>
+<details id="reviewBox" hidden><summary>Review scanned initials</summary><div class="hint">Check each row against its photo. Use . for an empty square or # for a blocked one.</div><div id="review"></div></details>
+<div id="spots"></div>
+<div id="inspect" aria-live="polite"></div>
+<div class="hint">Tap a square to inspect or correct it. Check clearances in the game.</div>
+</div>
+</div>
+</div>
+<div id="tiles"></div>
+<div id="tileChoices" class="readChoices" role="group" popover="auto" hidden></div>
+<div id="typing" hidden>
+<div class="line"><input id="letters" type="text" placeholder="Type your rack" maxlength="70" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Rack letters"><button id="done" class="primary">Done</button></div>
+<div class="hint">Enter each tile once, including repeats. Use ? to try a missing letter.</div></div>
+<div class="hint" id="tip"></div>
+<div class="line inventory">
+<b>Starting inventory</b><div id="inventoryList" aria-live="polite"></div>
+<button type="button" class="text" id="editInventory" aria-controls="inventoryForm" aria-expanded="false">Edit inventory</button>
+</div>
+<form id="inventoryForm" hidden>
+<label for="inventory">Wave 1 buildings</label>
+<input id="inventory" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="inventoryHelp inventoryError">
+<div class="hint" id="inventoryHelp">Separate building names with commas or spaces. Each copy costs no rack tiles. Full names on the board count as placed. Save an empty list to play without inventory.</div>
+<div id="inventoryError" role="alert"></div>
+<div class="line"><button class="primary" type="submit">Save</button><button type="button" id="defaultInventory">Restore defaults</button><button type="button" class="text" id="cancelInventory">Cancel</button></div>
+</form>
+</div>
+<details id="mapPanel">
+<summary><span class="boardicon" aria-hidden="true">⊞</span><b>Board &amp; strategy</b><span class="badge" id="mapLabel">Example</span><span class="hint" id="boardHint"></span><svg class="chev"><use href="#down"/></svg></summary>
+<div class="boardbody">
+<div class="maparea"><div id="map"></div></div>
+<div class="mapside">
+<div id="prediction"></div>
+<div id="active"></div><div id="roster" class="hint"></div>
+<label><input type="checkbox" id="bonuses" checked> Include meta-words in rankings</label>
+<div class="hint" id="mapStatus"></div>
+<div class="mapbuttons"><button id="editMap">Edit layout</button><button id="offsetGrid">Use half-tile grid</button><button id="expand">Add border</button><button id="blank" class="text">Clear board</button><button id="demo" class="text">Example</button></div>
+<div class="hint">Tap a square to mark an enemy or resource. Enter a full name for building stats or an initial for a basic tower. Add a border to map distant enemies.</div>
+</div>
+</div>
+<div class="strategy">
+<div><b>Resource goals</b>
+<label><input type="checkbox" id="autoEconomy" checked> Auto economy targets</label>
+<label>Wave <input id="wave" type="number" min="1" max="999" value="1"></label>
+<div class="ledger" id="ledger"><span></span><span>On hand</span><span>Goal</span></div>
+<div class="hint">Mark all nearby nodes to limit harvesters to their actual reach. Leave the map unmarked to assume supplies are in range.</div></div>
+<div><label>Forecast over<select id="seconds"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="60">60 seconds</option></select></label>
+<label>Estimated incoming damage per lane <input id="laneDamage" type="number" min="1" max="10000000" value="380"></label>
+<label class="auto"><input type="checkbox" checked id="lookahead"> Favor next-turn meta-words</label>
+<label>Possible next rack<input id="nextRack" placeholder="Any initial" maxlength="24" autocomplete="off"></label>
+<div class="hint">Enter letters to test a specific refill. Include any tiles you expect to keep. A ? is a wildcard.</div></div>
+</div>
+</details>
+<details id="runPanel">
+<summary><span class="boardicon" aria-hidden="true">✦</span><b>Run settings</b><span class="badge" id="runLabel">Defaults</span><svg class="chev"><use href="#down"/></svg></summary>
+<div class="runbody">
+<fieldset><legend>Word rules</legend><div class="checks"><label><input type="checkbox" id="mirrored"> Mirrored</label><label><input type="checkbox" id="crucible"> Cruciverbalist</label><label><input type="checkbox" id="eloquent"> Eloquent</label></div></fieldset>
+<fieldset class="wide"><legend>Wave forecast</legend>
+<div class="waveinputs">
+<label>Enemy faction<select id="faction"><option value="auto">Auto · Standard</option><option value="standard">Standard</option><option value="chess">Chess horde</option><option value="math">Math horde</option></select></label>
+<label>Wave tier<select id="waveTier"><option value="auto">Auto</option><option value="regular">Regular</option><option value="mini">Miniboss</option><option value="boss">Boss</option></select></label>
+<label>Enemy armor<input id="enemyArmor" type="number" min="0" max="100000" placeholder="Auto"></label>
+<label>Prep seconds<input id="prepSeconds" type="number" min="0" max="120" value="5"></label>
+<label>Quest goal<select id="quest"><option value="">None</option><option value="class">Gain a class</option><option value="line">Form a 5+ letter line</option><option value="protect">Clear with no losses</option></select></label>
+<label>Range penalty<input id="rangePenalty" type="number" min="0" max="50" value="0" step=".5"></label>
+</div>
+<div class="checks">
+<label><input type="checkbox" id="combat" checked> Simulate two waves</label>
+<label><input type="checkbox" id="healing"> Healing enemies</label>
+<label><input type="checkbox" id="exploding"> Exploding enemies</label>
+<label><input type="checkbox" id="endless"> Endless</label>
+<label><input type="checkbox" id="overtime"> Deep overtime</label>
+<label><input type="checkbox" id="destroyTop"> Lose top damage on waves 4, 8 and 12</label>
+</div>
+<p class="hint">Uses estimated waves and your enemy markers. Auto adds a boss every fourth wave. Update wave and lane damage under Board &amp; strategy.</p>
+</fieldset>
+<fieldset class="wide"><legend>Turn decisions</legend><div class="checks">
+<label><input type="checkbox" id="adaptive"> Game Director · adapt Balanced during the run</label>
+<label><input type="checkbox" id="jointShop" checked> Compare buying first</label>
+<label><input type="checkbox" id="freeReroll" checked> Free rack reroll available</label>
+<label><input type="checkbox" id="reposition" checked> Consider moves and deletions</label>
+</div><p class="hint">Mark movable pieces and civilian initials on the board. Add shop offers below or scan a draft.</p>
+<div class="checks"><button type="button" id="loadPolicy">Load trained policy</button>
+<input type="file" id="policyFile" hidden accept=".json,application/json">
+<button type="button" class="text" id="clearPolicy" hidden>Use built-in policy</button>
+<button type="button" class="text" id="resetFeedback">Reset wave feedback</button></div>
+<p class="hint" id="policyStatus" role="status">Optional local JSON from train.cjs · applies to Game Director for this session.</p></fieldset>
+<fieldset><legend>Relics</legend><div class="checks" id="runRelics"></div></fieldset>
+<fieldset><legend>Talents</legend><div class="checks" id="runTalents"></div></fieldset>
+<fieldset class="wide"><legend>Letter upgrades</legend>
+<p class="hint">Future words only. An upgrade applies to words played after you buy it. Placed buildings keep their stats. Harvester stats are Gold upgrades.</p>
+<div class="runrow" id="runUpRow">
+<label>Letter<select id="runUpLetter"></select></label>
+<label>Tier<select id="runUpTier"><option value="silver">Silver</option><option value="gold">Gold</option><option value="diamond">Diamond</option></select></label>
+<label>Stat<select id="runUpStat"></select></label>
+<label>Amount<input id="runUpValue" type="number" min="0" step="any" inputmode="decimal" placeholder="5"></label>
+<button type="button" id="runUpAdd" aria-label="Add upgrade">Add</button>
+</div>
+<button type="button" class="text" id="addOffer">Use as shop offer</button>
+<button type="button" class="text" id="clearOffers">Clear offers</button>
+<span id="offerSummary" class="hint"></span>
+<ul class="runlist" id="runUpList" aria-label="Letter upgrades"></ul>
+</fieldset>
+<fieldset class="wide"><legend>Semantic journal</legend>
+<p class="hint">Record word pairs and the multiplier you saw in the game, from 1 to 1.5. It applies to damage or harvest amount. Saved in this browser.</p>
+<div class="runrow" id="runSemRow">
+<label>Word<input id="runSemA" placeholder="FIRE" maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<label>Word<input id="runSemB" placeholder="HOT" maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<label>Multiplier<input id="runSemMult" type="number" min="1" max="1.5" step="0.01" inputmode="decimal" placeholder="1.25"></label>
+<button type="button" id="runSemAdd" aria-label="Add pair">Add</button>
+</div>
+<ul class="runlist" id="runSemList" aria-label="Semantic pairs"></ul>
+<details class="runimport"><summary>Paste several pairs</summary>
+<label for="runSemPaste">One pair per line</label>
+<textarea id="runSemPaste" rows="3" placeholder="FORT QUICK 1.25" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="runSemPasteHint"></textarea>
+<p class="hint" id="runSemPasteHint">Two words and a multiplier per line. Nothing is imported until every line is valid. New values replace existing pairs.</p>
+<button type="button" id="runSemImport">Import pairs</button> <span class="hint" id="runSemStatus" role="status"></span>
+</details>
+</fieldset>
+<fieldset><legend><label for="runMastered">Mastered words</label></legend>
+<textarea id="runMastered" rows="3" placeholder="FORT, AXE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="runMasteredHint"></textarea>
+<p class="hint" id="runMasteredHint">Separate words with commas or spaces. Saved in this browser.</p>
+</fieldset>
+<fieldset><legend>Limits and model</legend>
+<label>Building limit<input id="runLimit" type="number" min="0" max="999" step="1" inputmode="numeric" value="0" aria-describedby="runLimitHint"></label>
+<p class="hint" id="runLimitHint">0 means unlimited.</p>
+<label class="auto"><input type="checkbox" id="runAdvanced" checked> Model tower classes and spatial auras</label>
+</fieldset>
+<p role="alert" id="runError"></p>
+</div>
+</details>
+<div id="advisors"></div>
+</section>
+<section id="turn">
+<div class="section-banner turn-banner">
+<button type="button" id="turnPortrait" class="turn-portrait" aria-label="Alternate Best turn portrait" aria-description="Press five times within three seconds to switch portraits." aria-pressed="false">
+<img class="section-art" src="arcade-strategist.webp" data-alternate="arcade-counter.webp" width="672" height="448" alt="" loading="lazy" draggable="false">
+</button>
+<div class="banner-content"><h2>Best turn</h2>
+<div class="hint" id="nextSpend"></div></div>
+<div class="line turnhead">
+<select id="goal" aria-label="Turn priority"><option value="balanced">Balanced</option><option value="damage">Direct damage</option><option value="defense">Defense</option><option value="support">Support</option><option value="economy">Harvesting</option><option value="wood">Wood</option><option value="ore">Ore</option><option value="crystal">Crystal</option></select>
+<button id="settings" class="text" aria-expanded="false">Options</button><button id="resetPrimary" class="text" type="button" hidden>New turn · reset PRIMARY</button></div>
+</div>
+<details class="turnbonus"><summary>Economy &amp; upgrades</summary>
+<label>Waves in run <input id="waveTotal" type="number" min="1" max="999" value="8"></label>
+<label>Offered letters <input id="letterOffers" maxlength="5" placeholder="e.g. E R T" autocomplete="off"></label>
+<input id="letterCards" type="hidden"><div id="draftAdvice"></div>
+<div id="economyLevels" class="runrow"></div><div id="economyAdvice"></div>
+<p class="hint">Auto economy reads visible stock, waves and recognized shop prices. Edit an unread value here. Spending estimates cover the remaining waves.</p></details>
+<div id="turnOptions" hidden>
+<button type="button" id="exportSnapshot">Export test snapshot</button> <button type="button" id="exportTelemetry">Export wave log</button>
+<label>Slots per building<select id="slots"><option value="0">No mods</option><option>1</option><option selected>2</option><option>3</option></select></label>
+<label>Skip words<input id="exclude" placeholder="e.g. DOG, CAT" autocomplete="off"></label>
+<div><label><input id="existing" type="checkbox" checked> Mod existing buildings</label><label><input id="repeat" type="checkbox" checked> Allow repeated words</label><label><input id="harvesters" type="checkbox" checked> Include harvesters</label></div>
+<span class="hint">Enter equipped mods by editing a board square. Unlisted slots are assumed free.</span>
+</div>
+<div id="turnInfo" class="hint" role="status"></div><div id="decisions"></div><div id="turnBody"></div><div id="rackScenarios" aria-live="polite"></div><div id="currentField"></div></section>
+<div class="section-banner results" id="single">
+<div class="banner-content"><h2>Single plays</h2><span class="hint" id="count" aria-live="polite"></span><button id="adjust" aria-expanded="false"><svg><use href="#filter"/></svg>Filters</button></div>
+<img class="section-art" src="cherry-drive-in.webp" width="672" height="448" alt="" loading="lazy">
+</div>
+<div id="filters" hidden>
+<label>Rank by<select id="sort"><option value="total">Total strength</option><option value="tile">Strength per tile</option></select></label>
+<label>Starts with<input id="initial" type="text" maxlength="4" placeholder="Any" autocomplete="off"></label>
+<label>Max tiles<select id="limit"></select></label>
+<label>Mod effect<select id="effects"><option value="">All effects</option></select></label>
+<label>Support auras<select id="auras"><option value="">All auras</option><option value="offense">Offense: damage, fire rate</option><option value="defense">Defense: heal, armor</option></select></label>
+<button class="text" id="resetFilters">Reset</button>
+</div>
+<div id="results"><div class="empty">Loading the dictionary…</div></div>
+<footer>Single plays compare one play at a time. Filters here only affect single plays.</footer>
+</main>
+<dialog id="mapDialog">
+<div class="line"><h2>Edit layout</h2><button class="text" id="mapCancel">Cancel</button></div>
+<p>Enter one line per row. Use <b>.</b> for an open space and <b>#</b> for blocked terrain. Leave space around your buildings for new plays.</p>
+<p class="hint">Type initials together, such as <b>.CA..</b>, or separate full building names with spaces, such as <b>. CAT AXE . .</b></p>
+<textarea aria-label="Board layout" id="mapText" spellcheck="false" autocapitalize="characters" rows="7"></textarea>
+<p role="alert" id="mapError"></p><button class="primary" id="mapSave">Apply layout</button>
+</dialog>
+<dialog id="cellDialog">
+<div class="line"><h2 id="cellTitle">Square</h2><button class="text" id="cellCancel">Cancel</button></div>
+<p>Enter the building name or its first letter.</p>
+<input id="cellText" aria-label="Building or initial" placeholder="FORT or F" maxlength="15" autocomplete="off" autocapitalize="characters" spellcheck="false">
+<div id="cellChoices" class="readChoices" hidden></div>
+<label for="cellMods">Equipped mods</label><input id="cellMods" placeholder="AFT, ABY" autocomplete="off">
+<div class="cellflags">
+<label><input type="checkbox" id="bonusSquare"> ×2 bonus square</label>
+<label><input type="checkbox" id="primaryTower"> PRIMARY buff (permanent)</label>
+<label><input type="checkbox" id="civilian"> Helpless Civilian (initial only)</label>
+<label><input type="checkbox" id="placedNow"> Placed this wave</label>
+<label for="hpPercent">Current HP (%)</label><input type="number" id="hpPercent" min="0" max="100" placeholder="100">
+<label for="cursePoints">Curse strength</label><input id="cursePoints" type="number" min="0" step="1" value="0" inputmode="numeric" aria-describedby="curseHint">
+<span class="hint" id="curseHint">0 means uncursed.</span>
+</div>
+<label for="nodeRemaining">Remaining on resource node</label><input id="nodeRemaining" type="number" min="0" step="any" placeholder="Unknown"><div class="mapbuttons" id="markButtons"><button data-kind="enemy">Enemy</button><button data-kind="wood">Wood</button><button data-kind="ore">Ore</button><button data-kind="crystal">Crystal</button></div>
+<div class="hint">Mark the current enemy position or its entry point. Markers reserve this square and replace its contents.</div>
+<p role="alert" id="cellError"></p>
+<div class="mapbuttons"><button class="primary" id="cellSave">Save</button><button id="cellEmpty">Empty</button><button id="cellBlock">Block #</button></div>
+</dialog>
+<dialog id="info"><div class="line"><h2>How it works</h2><button class="text" id="close">Close</button></div>
+<img class="help-art" src="arcade-encore.webp" width="600" height="400" alt="" loading="lazy">
+<p>In Towers of Babble, a word builds a tower or a harvester, or gives you a quality or action modifier to attach to a building. Support and defense are tower roles. The same word can win in several categories.</p>
+<h3>Read the screen</h3>
+<p>On supported desktop browsers, choose <b>Watch window</b> and select the game. Each changed tile or square needs two matching observations. Pause to edit while keeping the window connected. Stop sharing ends capture. A new session requires another selection. You can also paste a screenshot or take a photo. Close menus and zoom in until the small building names are readable.</p>
+<p>The close-up shows one group of aligned buildings. Blue outlines mark buildings. A cross marks suspected obstructions, including off-grid buildings, water, resources and obscured ground. Gold marks the selected move. Tap another spot for the possible initials and a word from your rack. If you have no matching building, the initials show what to save for. A negative estimate means the move may cost more in old bonuses than it adds.</p>
+<p>Auto-align estimates tilt and perspective from the photo. Orange initials are tentative. Use Review scanned initials to correct entire rows. If the scan misses the group, choose <b>Align grid</b> and tap two neighboring building centers in the same row or column. The first tap centers a new grid. A second tap one full building away sets its scale and angle. Edit missed names directly on the close-up. Use Board &amp; strategy to expand the grid or enter an exact layout.</p>
+<h3>Read your tiles</h3><p>Photograph the rack straight on with the letters in focus. Return any letters in the submit area to the rack first. Images stay on your device. Drag a box around the rack to retry, or tap a tile to edit. Tap an orange tile or tentative initial to compare estimated readings. Confirm a choice to replan. A question mark is a hypothetical wildcard.</p>
+<h3>Plan a meta-word</h3>
+<p>Open Board &amp; strategy to match the grid to the map. Each square is one building footprint. Letters read left to right and top to bottom. The solver checks the entire unbroken line, including words extended or lost. Mirrored also checks reverse readings. Cruciverbalist triples bonuses where two or more words meet. Eloquent boosts their strength by 25%.</p>
+<p>Choose <b>Map</b> on a play to see its square in gold. Linked buildings appear in green. <b>Use</b> records the placement and spends the matching tiles or inventory copy. Undo restores both. A suggestion without a square assumes an independent placement outside the lines.</p>
+<h3>Run settings</h3>
+<p>Choose your relics, talents, letter upgrades and building limit here. Zero means unlimited. A letter upgrade applies only to words played after you buy it. Enter discovered semantic pairs with a multiplier from 1 to 1.5 for damage or harvest amount. This browser saves your journal and mastered words. Other settings reset when you reload.</p>
+<p>Tap a square to mark a bonus, enter a curse strength or record a permanent PRIMARY buff. A positive curse strength limits that tower to one modifier. After applying the first tower with PRIMARY, choose <b>New turn · reset PRIMARY</b> when the next turn begins. Previous towers keep their buffs.</p>
+<p>Advanced modeling is on by default. The forecast shows <a href="https://towersofbabble.net/classes/">secret classes</a> and nearby allies in aura range. Effects that depend on enemy behavior contribute to rankings but are excluded from direct DPS.</p>
+<h3>Plan the turn</h3>
+<img class="help-art turn-help-art" src="arcade-after-hours.webp" width="672" height="448" alt="" loading="lazy">
+<p>Best turn compares sequences from your rack and available inventory. Range, Auras, Routes and Words toggle board overlays. Select a building to inspect its coverage. The planner tries setups, checks free modifier slots and scores the final change across the board. Apply turn records all steps in the planner. Undo reverses the whole turn. Open Secret classes for one-move unlocks or Relic draft to compare up to three offers. Both use only words from your rack and free modifier slots.</p>
+<p>Balanced uses the team points described below. Other priorities double the selected contribution and keep 18% of the balanced score. Defense combines HP and armor. Under Board &amp; strategy, mark enemy and resource squares and enter stock and goals. Harvesters share reachable nodes and can work additional nodes with multi-harvest. Enter a node’s remaining supply in its square to cap forecasts. Unknown supplies are assumed to last the forecast period.</p>
+<p>Red lines trace the shortest estimated route to a reachable building around water and rock. Enemies choose a new target when a building falls. Coverage follows each approach in building widths. It estimates 80% of the engagement at the point of contact and 20% while the enemy approaches. The planner favors protected firing positions and durable front lines. Target suggestions use damage, rate and effects. Initial-only towers use basic stats. The two-wave forecast compares up to 15 finalists using estimated spawns, straight paths and 100 ms ticks. Health carries through preparation. Mark HP and civilians in the square editor. Terrain detours, random procs and exact wave composition can change the outcome.</p>
+<p>Run settings let you compare one purchase or board edit before building. A suggested purchase or edit is part of Apply and Use first. Check the cost and action before applying. Free rerolls are estimates from random replacement racks. Play the listed prefix, hold the suggested tiles, reroll in the game and scan again.</p>
+<p>Next-turn planning weighs one- and two-step extensions and discounts the estimated bonus for completing a line with one more initial, accounting for replaced words on that line. A second option gets a smaller weight. The possible rack is hypothetical. Only current bonuses enter building stats.</p>
+<p>Longer searches keep promising sequences and estimate how well remaining tiles could be used. Search deeper keeps more alternatives. Neither search guarantees a global optimum. Coordinates are relative on a board you enter by hand. A scanned map gives real squares. Check level restrictions, resource proximity and uncertain initials in the game.</p>
+<h3>Choose a play</h3><p>On wave 1, edit <b>Starting inventory</b> to match your loadout. Best turn can mix these buildings with rack words in any order. Inventory placements cost no tiles and receive no letter upgrades. The planner counts matching full names already on the board as placed.</p>
+<p>Open a row to compare stats or choose <b>Use</b> to play a word and plan the next one. Nothing changes in the game. Use Filters to save tiles, target a modifier, or choose the initial for a meta-word.</p>
+<h3>What the numbers mean</h3><p>Direct DPS uses damage and attack speed. Defense ranks effective HP, which is HP raised by armor, and ignores offense. Support measures aura strength relative to typical values and, in advanced mode, accounts for nearby eligible allies. Harvesters use amount divided by interval, assuming a resource in reach. With marked nodes, single plays only list reachable resources. Multi-resource entries can appear in each matching row.</p>
+<p>When a building has a free slot, Single plays ranks modifiers by estimated team gain. <b>Use</b> attaches the modifier to the named building. Without an available host, the ranking uses the stored stat budget. Special and grant values are raw ratings. Per-tile mode divides the ranking score by word length and still shows full stats.</p>
+<p>The scanner checks for dotted grid lines crossing each empty building footprint, even when it estimates the layout from nearby building labels. It blocks ungridded ground, water and mountains. If an overlay hides a valid grid, select that square and choose <b>Empty</b> to open it manually. Resource nodes, enemy entries and terrain modifiers become markers. Check the layout for missed buildings, terrain and modifier effects before playing. Wave conditions, enemy abilities and level restrictions can change the best play. This snapshot excludes cursed and blacklisted words. Patches may change stats or eligibility.</p>
+<h3>How placements are scored</h3>
+<p>Meta-words grant approximately half their positive bonuses to each eligible member. Estimates use stats above a basic building of that type, or the modifier’s deltas. Exact speed and range conversions can vary. An initial by itself assumes a basic attack tower. Enter full words for harvesters and specialized towers.</p>
+<p>Team DPS gain adds the new tower’s damage per second to the change on existing buildings. Other displayed stats describe the new building after placement. Rankings include changes to that role on existing buildings, plus a 20% weight on other benefits. The Meta-word row isolates the net team bonus. Its points are a planning estimate, not game points. One point corresponds to 30 DPS, 250 HP, 8 armor, one resource per second, 12 range or one typical support aura. Other special effects count for 0.65 points per typical strength. Replaced bonuses are subtracted.</p>
+<h3>Sources</h3><p>Unofficial companion for <a href="https://store.steampowered.com/app/4984400/Towers_of_Babble/">Towers of Babble</a>. Word statistics from <a href="https://github.com/Mootzfeldt/TowersOfBabbleWordFinder">Mootzfeldt’s Word Finder</a> (<a href="data-license.txt">license</a>). Baseline formulas from the <a href="https://towersofbabble.nozomi.wiki/w/Buildings_and_Mods">community wiki</a>. Meta-word effects follow the <a href="https://steamcommunity.com/app/4984400/discussions/0/574930338697020141/#c574930338697030677">developer’s explanation</a> and the <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3846138119">community stats guide</a>. Movement and targeting assumptions follow the <a href="https://towersofbabble.net/mechanics/">community mechanics guide</a>. Scanning uses <a href="opencv-license.txt">OpenCV</a>.</p>
+</dialog>
+<script src="dictionary.js"></script><script src="solver.js"></script><script src="meta.js"></script><script src="strategy.js"></script><script src="combat.js"></script><script src="live.js"></script><script src="terrain.js"></script><script src="mapread.js"></script><script src="screen.js"></script><script src="run-ui.js"></script><script src="board-ui.js"></script><script src="review.js"></script><script src="turn-guide.js"></script><script src="telemetry.js"></script><script src="turn-ui.js"></script><script src="overlays.js"></script><script src="class-advisor.js"></script><script src="relic-advisor.js"></script><script src="advisors.js"></script><script src="viewer.js"></script><script src="app.js"></script><script src="game-link.js"></script><script src="game-overlay-feed.js"></script>
+</body></html>

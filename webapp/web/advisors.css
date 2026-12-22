@@ -1,0 +1,29 @@
+#advisors .advisor{border-top:1px solid var(--edge)}
+#advisors .advisor>summary{display:flex;align-items:center;gap:10px;padding:13px 32px}
+#advisors .advisor>summary .chev{margin-left:auto}
+#advisors .advisor>summary .badge:empty{display:none}
+.advisorbody{padding:12px 32px 22px;background:var(--wash);font-size:.93rem}
+.advisorbody>.hint{margin:0 0 10px}
+.advisorbody h4{margin:14px 0 6px;font-size:.95rem}
+.advisorbody h4:first-child{margin-top:4px}
+.advisornote{background:#fff6d9;border:1px solid #efd28c;border-radius:9px;padding:9px 12px;margin:0 0 10px;color:#5d4210}
+.advisorlist{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.advisorlist li{display:flex;align-items:center;gap:10px;background:white;border:1px solid var(--edge);border-radius:9px;padding:8px 12px;overflow-wrap:anywhere}
+.advisorlist li>span:first-child{flex:1;min-width:0}
+.advisorlist li>b:last-child{color:var(--berry);white-space:nowrap}
+.advisorlist small{display:block;color:var(--dim);font-size:.84rem;margin-top:2px}
+ol.advisorlist{counter-reset:advice}
+ol.advisorlist li:before{counter-increment:advice;content:counter(advice);display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff0ce;font-weight:700;font-size:.82rem}
+.advisorlist li.best{border-color:#96668c;box-shadow:inset 3px 0 0 #96668c}
+.progress{flex:none;width:72px;height:8px;border-radius:4px;background:#e2e9e3;overflow:hidden}
+.progress i{display:block;height:100%;background:#e6b23c}
+.advisorchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.advisorchips li{background:#d6eae0;color:#174737;border-radius:8px;padding:4px 10px;font-size:.86rem;font-weight:600}
+.relicpicks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+@media(max-width:760px){
+#advisors .advisor>summary{padding:14px;gap:7px;flex-wrap:wrap}
+.advisorbody{padding:10px 14px 16px}
+.relicpicks{grid-template-columns:minmax(0,1fr)}
+.advisorlist li{padding:8px 10px;gap:8px}
+.progress{width:44px}
+}

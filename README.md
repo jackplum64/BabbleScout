@@ -1,32 +1,56 @@
-# BabbleRack for Mac
+# BabbleRack
 
-An unofficial mod for Towers of Babble that finds your best turn and shows it on the board.
+Unofficial planning tools for **Towers of Babble** on the Mac. BabbleRack finds strong turns for your letters and board, and shows where to put each word.
 
-**[Download BabbleRack 2.1.1](https://github.com/jackplum64/BabbleScout/releases/download/v2.1.1/BabbleRack-2.1.1.zip)**
+**[Download the mod (2.1.1)](https://github.com/jackplum64/BabbleScout/releases/download/v2.1.1/BabbleRack-2.1.1.zip)** · [All releases](https://github.com/jackplum64/BabbleScout/releases) · [Wiki](https://github.com/jackplum64/BabbleScout/wiki) · [Feature list](FEATURES.md)
 
-## You need
+## Two tools
 
-- A Mac with macOS 12 or newer (Apple silicon or Intel)
-- Towers of Babble from Steam (made for Patch 4, version 253)
-- Python 3.9 or newer, from https://www.python.org/downloads/macos/
+| | **Mod** | **Web app (legacy)** |
+| --- | --- | --- |
+| Where advice appears | Inside the game | In your browser |
+| How it reads the game | Directly from the running game | Screen sharing, screenshot or photo |
+| Can act for you | Build, Play and Autopilot, when you click | No |
+| Changes the game install | Yes, and can be uninstalled | No |
+| Status | Current | Finished, not actively developed |
+| Download | [2.1.1](https://github.com/jackplum64/BabbleScout/releases/download/v2.1.1/BabbleRack-2.1.1.zip) | [2026-12-21](https://github.com/jackplum64/BabbleScout/releases/download/webapp-2026-12-21/BabbleRack-WebApp-2026-12-21.zip) |
 
-## Install
+## Install the mod
 
-1. Quit the game.
-2. Unzip the download.
-3. macOS blocks downloaded programs that aren't notarized, and this one isn't. To allow it, open Terminal and run:
+You need macOS 12 or newer, Towers of Babble from Steam (made for Patch 4, version 253) and [Python 3.9 or newer](https://www.python.org/downloads/macos/).
+
+1. Quit the game and unzip the download.
+2. macOS blocks downloads that aren't notarized, and this one isn't. Allow it in Terminal:
 
        xattr -dr com.apple.quarantine ~/Downloads/BabbleRack-2.1.1
 
-4. Open the folder and double-click **Install-Mod.command**.
-5. Start the game from Steam. The plan panel appears on the level selection screen.
+3. Double-click **Install-Mod.command**.
+4. Start the game from Steam. The plan panel appears on the level selection screen.
 
-If the installer is refused, allow Terminal under **System Settings → Privacy & Security → App Management** and run it again. Run it again after a game update too.
+**Uninstall-Mod.command** removes it. Run the installer again after a game update.
 
-To remove the mod, double-click **Uninstall-Mod.command**.
+**Before using Autopilot:** it plays the rest of a level and never asks. It spends resources, can delete buildings and carries on when a wave will be lost. The game sends its clears to the online leaderboards. F5 stops it.
 
-The included `README.md` lists the keys and explains the panels.
+## Screenshots
 
-## Before you use Autopilot
+**Web app: a planned turn**
 
-It plays the rest of a level after one click and never asks. It spends resources, can delete buildings and carries on even when a wave will be lost. The game sends its clears to the online leaderboards like any other. It is new and has had little use in a real game. F5 stops it.
+![A planned turn in the web app](images/webapp-best-turn.jpg)
+
+**Web app: start screen**
+
+![The web app start screen](images/webapp-home.jpg)
+
+**Mod companion: experiments**
+
+![The companion's experiments view](images/companion-experiments.jpg)
+
+## What's in this repository
+
+- Downloads are on the [Releases page](https://github.com/jackplum64/BabbleScout/releases).
+- [webapp/](webapp/) holds the web app's source.
+- The mod's source is not published.
+
+## Credits
+
+Word data comes from [Mootzfeldt's Word Finder](https://github.com/Mootzfeldt/TowersOfBabbleWordFinder). This is a fan project, not affiliated with Everybody House Games.
