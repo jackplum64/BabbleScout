@@ -1,6 +1,6 @@
 # Feature list
 
-"Mod" means BabbleRack 2.6.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 2.8.0. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
@@ -22,11 +22,12 @@
 ## Mod: shop, rewards and levels
 - Rack and harvest upgrade values over the waves left, with "save for it" advice
 - Letter card scores for now and later, including when to reroll a card
-- Relic estimates for 64 of 113 relics, the game's text for the rest
+- Relic estimates for 73 of 113 relics, the game's text for the rest
 - A tip naming relics you own that the forecast leaves out
 - Favorite and Avoid marks for relics, remembered
 - Major quest comparison, including which building should get the third modifier slot
 - Three suggested levels to unlock, and a recommended starting lineup
+- Words to master (from rank 5): up to three of your words, the challenge to play next and a button that opens it
 
 ## Mod: lenses (F2)
 - Predicted enemy paths from each entrance to the first building reached, red where no tower covers them
@@ -42,7 +43,8 @@
 - Build and Play buttons for each step, and Play all
 - Move, swap, remove, or Delete + play, with checks before each action
 - Stop cancels pending steps
-- Autopilot for the rest of a level, with optional deep search (F5 stops it)
+- Autopilot for the rest of a level, with optional deep search (F5 stops it); it says what it is waiting for
+- Batch runs: 1 to 100 random levels on autopilot, quick or deep, with your starters or the best allowed on each level. Nothing is scored or saved, and the game menu pauses it
 
 ## Mod: controls
 - Keys for shuffle, alphabetize and start wave

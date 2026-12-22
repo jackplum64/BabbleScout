@@ -2,7 +2,7 @@
 
 Unofficial planning tools for **Towers of Babble** on the Mac. BabbleRack finds strong turns for your letters and board, and shows where to put each word.
 
-**[Download the mod (2.6.0)](https://github.com/jackplum64/BabbleScout/releases/download/v2.6.0/BabbleRack-2.6.0.zip)** · [All releases](https://github.com/jackplum64/BabbleScout/releases) · [Wiki](https://github.com/jackplum64/BabbleScout/wiki) · [Feature list](FEATURES.md)
+**[Download the mod (2.8.0)](https://github.com/jackplum64/BabbleScout/releases/download/v2.8.0/BabbleRack-2.8.0.zip)** · [All releases](https://github.com/jackplum64/BabbleScout/releases) · [Wiki](https://github.com/jackplum64/BabbleScout/wiki) · [Feature list](FEATURES.md)
 
 ## Two tools
 
@@ -13,7 +13,7 @@ Unofficial planning tools for **Towers of Babble** on the Mac. BabbleRack finds 
 | Can act for you | Build, Play and Autopilot, when you click | No |
 | Changes the game install | Yes, and can be uninstalled | No |
 | Status | Current | Finished, not actively developed |
-| Download | [2.6.0](https://github.com/jackplum64/BabbleScout/releases/download/v2.6.0/BabbleRack-2.6.0.zip) | [2026-12-21](https://github.com/jackplum64/BabbleScout/releases/download/webapp-2026-12-21/BabbleRack-WebApp-2026-12-21.zip) |
+| Download | [2.8.0](https://github.com/jackplum64/BabbleScout/releases/download/v2.8.0/BabbleRack-2.8.0.zip) | [2026-12-21](https://github.com/jackplum64/BabbleScout/releases/download/webapp-2026-12-21/BabbleRack-WebApp-2026-12-21.zip) |
 
 ## Install the mod
 
@@ -22,14 +22,14 @@ You need macOS 12 or newer, Towers of Babble from Steam (made for Patch 4, versi
 1. Quit the game and unzip the download.
 2. macOS blocks downloads that aren't notarized, and this one isn't. Allow it in Terminal:
 
-       xattr -dr com.apple.quarantine ~/Downloads/BabbleRack-2.6.0
+       xattr -dr com.apple.quarantine ~/Downloads/BabbleRack-2.8.0
 
 3. Double-click **Install-Mod.command**.
 4. Start the game from Steam. The plan panel appears on the level selection screen.
 
 **Uninstall-Mod.command** removes it. Run the installer again after a game update.
 
-**Before using Autopilot:** it plays the rest of a level and never asks. It spends resources, can delete buildings and carries on when a wave will be lost. The game sends its clears to the online leaderboards. F5 stops it.
+**Before using Autopilot:** it plays the rest of a level and never asks. It spends resources, can delete buildings and carries on when a wave will be lost. The game sends its clears to the online leaderboards. F5 stops it. **Batch runs** (autopilot over several levels, for recordings) send no scores or clears; restart the game afterwards. A won level in a batch has not yet been seen in the game.
 
 ## Screenshots
 
