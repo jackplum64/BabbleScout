@@ -1,6 +1,6 @@
 # Feature list
 
-"Mod" means BabbleRack 2.2.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 2.2.1. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
@@ -47,6 +47,7 @@
 - Solver setting: Full, Single plays only, or Off (F4)
 - Toggle single plays, all advice, the plan panel and ghosts
 - Rebindable keys and draggable windows
+- Clicks and scrolling on a window don't reach the map behind it
 
 ## Companion app
 - Runs: every recorded wave, with forecast against real result
