@@ -2,7 +2,7 @@
 
 An unofficial mod for Towers of Babble that finds your best turn and shows it on the board.
 
-**[Download BabbleRack 2.1.1](https://github.com/jackplum64/BabbleScout/raw/main/BabbleRack-2.1.1.zip)**
+**[Download BabbleRack 2.1.1](https://github.com/jackplum64/BabbleScout/releases/download/v2.1.1/BabbleRack-2.1.1.zip)**
 
 ## You need
 
