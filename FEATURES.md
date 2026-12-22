@@ -1,13 +1,13 @@
 # Feature list
 
-"Mod" means BabbleRack 2.3.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 2.6.0. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
 - Ghost buildings on the board and a numbered plan panel
 - No priority to set: the solver decides what matters in each position
 - Ticks off steps as you follow a plan, and keeps it while you move, type or fight
-- Search deeper: 25 to 100 times as many moves, with progress
+- Search deeper: 25 to 100 times as many moves, with progress, time left and the best plan so far
 - Weighs moving, swapping or deleting existing buildings, and bonus pads
 - Follows the level's word, modifier, letter bag and enemy rules, with tips for rules it doesn't know
 - Values open quests and names the quest a step advances
@@ -22,7 +22,7 @@
 ## Mod: shop, rewards and levels
 - Rack and harvest upgrade values over the waves left, with "save for it" advice
 - Letter card scores for now and later, including when to reroll a card
-- Relic estimates for 21 of 113 relics, the game's text for the rest
+- Relic estimates for 64 of 113 relics, the game's text for the rest
 - A tip naming relics you own that the forecast leaves out
 - Favorite and Avoid marks for relics, remembered
 - Major quest comparison, including which building should get the third modifier slot
@@ -33,6 +33,7 @@
 - Heatmaps of tower cover, by number of towers or damage per second
 - Tower range outlines, and what a held tower would add
 - Board now or the selected plan, this wave or the next
+- The simulated fight: where enemies take damage and die, which buildings are hit first and how often they fall, and what each tower contributes
 
 ## Mod: talents
 - Recommends librarian and communal talents before a level, with an Equip button
@@ -53,7 +54,7 @@
 ## Companion app
 - Runs: every recorded wave, with forecast against real result
 - Compare plans: solve a recorded position again with other settings
-- Experiments: thousands of simulated games to compare or train versions of the model
+- Accuracy, Simulator and Tuning pages: forecasts against real waves, and thousands of simulated games to compare or train versions of the model
 - Model: change what the mod uses in the game
 - Works locally; recording can be turned off
 
