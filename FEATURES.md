@@ -65,7 +65,7 @@
 - Main menu art: BabbleRack's own pictures on the game's main menu (off by default)
 
 ## Companion app
-- Runs: every recorded wave, with forecast against real result, including what each tower did, where enemies died, what was earned and spent, and how close your buildings came to falling
+- Runs: every recorded wave, with forecast against real result, including what each tower did, what was earned and spent, and how close your buildings came to falling
 - Compare plans: solve a recorded position again with other settings
 - Accuracy, Simulator and Tuning pages: forecasts against real waves, and thousands of simulated games to compare or train versions of the model
 - Model: change what the mod uses in the game
