@@ -2,7 +2,7 @@
 
 Unofficial planning tools for **Towers of Babble** on the Mac. BabbleRack finds strong turns for your letters and board, and shows where to put each word.
 
-**[Download the mod (2.8.0)](https://github.com/jackplum64/BabbleScout/releases/download/v2.8.0/BabbleRack-2.8.0.zip)** · [All releases](https://github.com/jackplum64/BabbleScout/releases) · [Wiki](https://github.com/jackplum64/BabbleScout/wiki) · [Feature list](FEATURES.md)
+**[Download the mod (3.0.0)](https://github.com/jackplum64/BabbleScout/releases/download/v3.0.0/BabbleRack-3.0.0.zip)** · [All releases](https://github.com/jackplum64/BabbleScout/releases) · [Wiki](https://github.com/jackplum64/BabbleScout/wiki) · [Feature list](FEATURES.md)
 
 ## Two tools
 
@@ -13,25 +13,23 @@ Unofficial planning tools for **Towers of Babble** on the Mac. BabbleRack finds 
 | Can act for you | Build, Play and Autopilot, when you click | No |
 | Changes the game install | Yes, and can be uninstalled | No |
 | Status | Current | Finished, not actively developed |
-| Download | [2.8.0](https://github.com/jackplum64/BabbleScout/releases/download/v2.8.0/BabbleRack-2.8.0.zip) | [2026-12-21](https://github.com/jackplum64/BabbleScout/releases/download/webapp-2026-12-21/BabbleRack-WebApp-2026-12-21.zip) |
+| Download | [3.0.0](https://github.com/jackplum64/BabbleScout/releases/download/v3.0.0/BabbleRack-3.0.0.zip) | [2026-12-21](https://github.com/jackplum64/BabbleScout/releases/download/webapp-2026-12-21/BabbleRack-WebApp-2026-12-21.zip) |
 
 ## Install the mod
 
-You need macOS 12 or newer, Towers of Babble from Steam (made for Patch 4, version 253) and [Python 3.9 or newer](https://www.python.org/downloads/macos/).
+You need macOS 12 or newer, Towers of Babble from Steam (Patch 4, version 253 or 256) and [Python 3.9 or newer](https://www.python.org/downloads/macos/).
 
 1. Quit the game and unzip the download.
 2. macOS blocks downloads that aren't notarized, and this one isn't. Allow it in Terminal:
 
-       xattr -dr com.apple.quarantine ~/Downloads/BabbleRack-2.8.0
+       xattr -dr com.apple.quarantine ~/Downloads/BabbleRack-3.0.0
 
 3. Double-click **Install-Mod.command**.
 4. Start the game from Steam. The plan panel appears on the level selection screen.
 
 **Uninstall-Mod.command** removes it. Run the installer again after a game update.
 
-**Don't use batch runs in 2.7.0 to 2.13.0** (including the 2.8.0 download): a batch can lose up to 249 Abyssal kills toward your rank and, rarely, damage your word files. Use [2.13.1](https://github.com/jackplum64/BabbleScout/releases/tag/v2.13.1) or newer for batches. Normal play is not affected.
-
-**Before using Autopilot:** it plays the rest of a level and never asks. It spends resources, can delete buildings and carries on when a wave will be lost. The game sends its clears to the online leaderboards. F5 stops it. **Batch runs** (autopilot over several levels, for recordings) send no scores or clears; restart the game afterwards. A won level in a batch has not yet been seen in the game.
+**Before using Autopilot:** it plays the rest of a level and never asks. It spends resources, can delete buildings and carries on when a wave will be lost. The game sends its clears to the online leaderboards. F5 stops it. **Batch runs** (autopilot over several levels, for recordings) send no scores or clears, and none of your own progress is saved until you restart the game. Don't use them in 2.7.0 to 2.13.0. No batch has yet reached its last game in the real game. See [Known limits](https://github.com/jackplum64/BabbleScout/wiki/Known-limits).
 
 ## Screenshots
 
