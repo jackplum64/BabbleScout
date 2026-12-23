@@ -29,7 +29,7 @@ You need macOS 12 or newer, Towers of Babble from Steam (Patch 4, version 253 or
 
 **Uninstall-Mod.command** removes it. Run the installer again after a game update.
 
-**Before using Autopilot:** it plays the rest of a level and never asks. It spends resources, can delete buildings and carries on when a wave will be lost. The game sends its clears to the online leaderboards. F5 stops it. **Batch runs** (autopilot over several levels, for recordings) send no scores or clears, and none of your own progress is saved until you restart the game. Don't use them in 2.7.0 to 2.13.0. No batch has yet reached its last game in the real game. See [Known limits](https://github.com/jackplum64/BabbleScout/wiki/Known-limits).
+**Before using Autopilot:** it plays the rest of a level and never asks. It spends resources, can delete buildings and carries on when a wave will be lost. The game sends its clears to the online leaderboards. F5 stops it. **Batch runs** (autopilot over several levels, for recordings) send no scores or clears, and none of your own progress is saved until you restart the game. Don't use them in 2.7.0 to 2.13.0. Batch runs have had little use in the real game. See [Known limits](https://github.com/jackplum64/BabbleScout/wiki/Known-limits).
 
 ## Screenshots
 
