@@ -44,7 +44,7 @@
 - Move, swap, remove, or Delete + play, with checks before each action
 - Stop cancels pending steps
 - Autopilot for the rest of a level, with optional deep search (F5 stops it); it says what it is waiting for
-- Batch runs: 1 to 100 random levels on autopilot, quick or deep, with your starters or the best allowed on each level. Nothing is scored or saved, and the game menu pauses it
+- Batch runs: 1 to 100 random levels on autopilot, quick or deep, with your starters or the best allowed on each level. Nothing is scored or saved, and the game menu pauses it (in 2.7.0 to 2.13.0 a batch can lose progress; use [2.13.1](https://github.com/jackplum64/BabbleScout/releases/tag/v2.13.1) or newer)
 
 ## Mod: controls
 - Keys for shuffle, alphabetize and start wave

@@ -29,6 +29,8 @@ You need macOS 12 or newer, Towers of Babble from Steam (made for Patch 4, versi
 
 **Uninstall-Mod.command** removes it. Run the installer again after a game update.
 
+**Don't use batch runs in 2.7.0 to 2.13.0** (including the 2.8.0 download): a batch can lose up to 249 Abyssal kills toward your rank and, rarely, damage your word files. Use [2.13.1](https://github.com/jackplum64/BabbleScout/releases/tag/v2.13.1) or newer for batches. Normal play is not affected.
+
 **Before using Autopilot:** it plays the rest of a level and never asks. It spends resources, can delete buildings and carries on when a wave will be lost. The game sends its clears to the online leaderboards. F5 stops it. **Batch runs** (autopilot over several levels, for recordings) send no scores or clears; restart the game afterwards. A won level in a batch has not yet been seen in the game.
 
 ## Screenshots
