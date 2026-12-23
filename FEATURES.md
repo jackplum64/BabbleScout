@@ -1,6 +1,6 @@
 # Feature list
 
-"Mod" means BabbleRack 3.0.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 3.1.0. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
@@ -51,7 +51,8 @@
 - Batch runs: 1 to 100 random levels on autopilot, quick or deep, with your starters or the best allowed on each level. Nothing is scored or saved, and the game menu pauses it
 - Asks for a second click before a batch on a game version that hasn't been checked
 - Up to six batches from one click, and optionally quitting the game when they are done
-- For tests: play each level twice to compare targeting, starters, search depth, early wood, early income or practice battles
+- For tests: play each level twice to compare targeting, starters, search depth, early wood, early income or practice battles, or draw Nearest or Strongest by chance for each wave
+- Says when the game is set to drop to 30 frames a second in the background, and counts the waves of a batch that ran slow
 
 ## Mod: controls
 - Keys for shuffle, alphabetize and start wave
@@ -63,7 +64,7 @@
 - Main menu art: BabbleRack's own pictures on the game's main menu (off by default)
 
 ## Companion app
-- Runs: every recorded wave, with forecast against real result, including what each tower did, where enemies died and what was earned and spent
+- Runs: every recorded wave, with forecast against real result, including what each tower did, where enemies died, what was earned and spent, and how close your buildings came to falling
 - Compare plans: solve a recorded position again with other settings
 - Accuracy, Simulator and Tuning pages: forecasts against real waves, and thousands of simulated games to compare or train versions of the model
 - Model: change what the mod uses in the game
