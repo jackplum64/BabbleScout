@@ -1,6 +1,6 @@
 # Feature list
 
-"Mod" means BabbleRack 3.1.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 3.2.0. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
@@ -52,6 +52,7 @@
 - Asks for a second click before a batch on a game version that hasn't been checked
 - Up to six batches from one click, and optionally quitting the game when they are done
 - For tests: play each level twice to compare targeting, starters, search depth, early wood, early income or practice battles, or draw Nearest or Strongest by chance for each wave
+- For tests: batches that play your word mastery challenges, by major quest or by score
 - Says when the game is set to drop to 30 frames a second in the background, and counts the waves of a batch that ran slow
 
 ## Mod: controls
