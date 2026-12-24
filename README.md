@@ -2,7 +2,7 @@
 
 Unofficial planning tools for **Towers of Babble** on the Mac. BabbleRack finds strong turns for your letters and board, and shows where to put each word.
 
-**[Download the mod (3.2.0)](https://github.com/jackplum64/BabbleScout/releases/download/v3.2.0/BabbleRack-3.2.0.zip)** · [All releases](https://github.com/jackplum64/BabbleScout/releases) · [Wiki](https://github.com/jackplum64/BabbleScout/wiki) · [Feature list](FEATURES.md)
+**[Download the mod (3.3.0)](https://github.com/jackplum64/BabbleScout/releases/download/v3.3.0/BabbleRack-3.3.0.zip)** · [All releases](https://github.com/jackplum64/BabbleScout/releases) · [Wiki](https://github.com/jackplum64/BabbleScout/wiki) · [Feature list](FEATURES.md)
 
 ## Two tools
 
@@ -13,7 +13,7 @@ Unofficial planning tools for **Towers of Babble** on the Mac. BabbleRack finds 
 | Can act for you | Build, Play and Autopilot, when you click | No |
 | Changes the game install | Yes, and can be uninstalled | No |
 | Status | Current | Finished, not actively developed |
-| Download | [3.2.0](https://github.com/jackplum64/BabbleScout/releases/download/v3.2.0/BabbleRack-3.2.0.zip) | [2026-12-21](https://github.com/jackplum64/BabbleScout/releases/download/webapp-2026-12-21/BabbleRack-WebApp-2026-12-21.zip) |
+| Download | [3.3.0](https://github.com/jackplum64/BabbleScout/releases/download/v3.3.0/BabbleRack-3.3.0.zip) | [2026-12-21](https://github.com/jackplum64/BabbleScout/releases/download/webapp-2026-12-21/BabbleRack-WebApp-2026-12-21.zip) |
 
 ## Install the mod
 
@@ -22,7 +22,7 @@ You need macOS 12 or newer, Towers of Babble from Steam (Patch 4, version 253 or
 1. Quit the game and unzip the download.
 2. macOS blocks downloads that aren't notarized, and this one isn't. Allow it in Terminal:
 
-       xattr -dr com.apple.quarantine ~/Downloads/BabbleRack-3.2.0
+       xattr -dr com.apple.quarantine ~/Downloads/BabbleRack-3.3.0
 
 3. Double-click **Install-Mod.command**.
 4. Start the game from Steam. The plan panel appears on the level selection screen.

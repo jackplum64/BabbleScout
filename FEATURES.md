@@ -1,6 +1,6 @@
 # Feature list
 
-"Mod" means BabbleRack 3.2.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 3.3.0. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
@@ -9,7 +9,8 @@
 - Ticks off steps as you follow a plan, and keeps it while you move, type or fight
 - Deep search by default: after the quick plan it checks 25 to 100 times as many moves, with progress, time left and the best plan so far. It stops when you act, and a button switches back to quick
 - Mastery challenges: in a level started for one, plans work toward its major quest or score, including words that are only made and not placed
-- Two switches, off by default: Early wood, and Count on Strongest
+- Plays the way that won the most simulated levels, with nothing to switch on: wood counts for more in waves 1 to 3, harvesting counts twice at first, and plans count on towers aiming at bosses, minibosses and elites first
+- The best three plans fight a practice battle in the simulator, and the one that does best is recommended. Every plan on screen shows its result
 - Weighs moving, swapping or deleting existing buildings, and bonus pads
 - Follows the level's word, modifier, letter bag and enemy rules, with tips for rules it doesn't know
 - Values open quests and names the quest a step advances
@@ -36,7 +37,10 @@
 - Heatmaps of tower cover, by number of towers or damage per second
 - Tower range outlines, and what a held tower would add
 - Board now or the selected plan, this wave or the next
-- The simulated fight: where enemies take damage and die, which buildings are hit first and how often they fall, and what each tower contributes
+- The simulated fight: where enemies take damage and die, which buildings are hit first and how often they fall, and what each tower contributes and fires at
+- Over time: the predicted wave with a slider
+- Auras: how far they reach and who gains from them
+- Last wave: what really happened, next to the prediction
 
 ## Mod: talents
 - Recommends librarian and communal talents before a level, with an Equip button
@@ -46,7 +50,7 @@
 - Move, swap, remove, or Delete + play, with checks before each action
 - Stop cancels pending steps
 - Autopilot for the rest of a level, with quick or deep search (F5 stops it); it says what it is waiting for
-- Autopilot targeting: Nearest, or Strongest to aim every tower at bosses, minibosses and elites first (off by default)
+- Targeting: the autopilot sets every tower to Strongest (bosses, minibosses and elites first), and Play sets the towers it places
 - Stops before a wave that would probably kill a helpless civilian, and when a wave goes on for ten minutes
 - Batch runs: 1 to 100 random levels on autopilot, quick or deep, with your starters or the best allowed on each level. Nothing is scored or saved, and the game menu pauses it
 - Asks for a second click before a batch on a game version that hasn't been checked
