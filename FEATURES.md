@@ -1,6 +1,6 @@
 # Feature list
 
-"Mod" means BabbleRack 3.3.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 3.5.1. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
@@ -9,8 +9,10 @@
 - Ticks off steps as you follow a plan, and keeps it while you move, type or fight
 - Deep search by default: after the quick plan it checks 25 to 100 times as many moves, with progress, time left and the best plan so far. It stops when you act, and a button switches back to quick
 - Mastery challenges: in a level started for one, plans work toward its major quest or score, including words that are only made and not placed
-- Plays the way that won the most simulated levels, with nothing to switch on: wood counts for more in waves 1 to 3, harvesting counts twice at first, and plans count on towers aiming at bosses, minibosses and elites first
+- Plays the way that won the most simulated levels, with nothing to switch on: wood counts for more in waves 1 to 3, harvesting counts for far more in the first waves, and plans count on towers aiming at bosses, minibosses and elites first
 - The best three plans fight a practice battle in the simulator, and the one that does best is recommended. Every plan on screen shows its result
+- Whether your board holds the coming wave, as it stands and with the selected plan, from four test fights each
+- Names the towers that aren't on Strongest, frames them on the map and sets them with one click
 - Weighs moving, swapping or deleting existing buildings, and bonus pads
 - Follows the level's word, modifier, letter bag and enemy rules, with tips for rules it doesn't know
 - Values open quests and names the quest a step advances
@@ -43,7 +45,7 @@
 - Last wave: what really happened, next to the prediction
 
 ## Mod: talents
-- Recommends librarian and communal talents before a level, with an Equip button
+- Recommends librarian and communal talents before a level, with an Equip button. The advice comes from 1,500 simulated Abyssal levels for each talent
 
 ## Mod: actions
 - Build and Play buttons for each step, and Play all
