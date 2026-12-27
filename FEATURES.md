@@ -1,13 +1,13 @@
 # Feature list
 
-"Mod" means BabbleRack 3.7.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 3.8.0. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
 - Ghost buildings on the board and a numbered plan panel
 - No priority to set: the solver decides what matters in each position
 - Ticks off steps as you follow a plan, and keeps it while you move, type or fight
-- Deep search by default: after the quick plan it checks 25 to 100 times as many moves, with progress, time left and the best plan so far. It stops when you act, and a button switches back to quick
+- Deep search by default: after the quick plan it checks up to about two million moves, or as many as it likes with **deepest**, with progress, time left and the best plan so far. It stops when you act, and a button switches back to quick
 - Mastery challenges: in a level started for one, plans work toward its major quest or score, including words that are only made and not placed
 - Plays the way that won the most simulated levels, with nothing to switch on: wood counts for more in waves 1 to 3, harvesting counts for far more in the first waves, and plans count on towers aiming at bosses, minibosses and elites first
 - The best three plans fight a practice battle in the simulator, and the one that does best is recommended. Every plan on screen shows its result
@@ -52,7 +52,7 @@
 - Build and Play buttons for each step, and Play all
 - Move, swap, remove, or Delete + play, with checks before each action
 - Stop cancels pending steps
-- Autopilot for the rest of a level, with quick or deep search (F5 stops it); it says what it is waiting for
+- Autopilot for the rest of a level, with quick, deep or deepest search (F5 stops it); it says what it is waiting for
 - Targeting: the autopilot sets every tower to Strongest (bosses, minibosses and elites first), and Play sets the towers it places
 - Stops before a wave that would probably kill a helpless civilian, and when a wave goes on for ten minutes
 - Batch runs: 1 to 100 random levels on autopilot, quick or deep, with your starters or the best allowed on each level. Nothing is scored or saved, and the game menu pauses it
