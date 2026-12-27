@@ -1,6 +1,6 @@
 # Feature list
 
-"Mod" means BabbleRack 3.6.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 3.7.0. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
@@ -22,7 +22,8 @@
 ## Mod: single plays
 - Ranks single words by role, with full numbers on hover
 - Defense ranked by damage needed to bring a building down
-- Support filtered to offensive or defensive auras
+- Support filtered to offensive or defensive auras, or to one aura
+- Mods filtered to one effect, ranked by how much a building gains
 
 ## Mod: shop, rewards and levels
 - Rack and harvest upgrade values over the waves left, with "save for it" advice
@@ -55,6 +56,7 @@
 - Targeting: the autopilot sets every tower to Strongest (bosses, minibosses and elites first), and Play sets the towers it places
 - Stops before a wave that would probably kill a helpless civilian, and when a wave goes on for ten minutes
 - Batch runs: 1 to 100 random levels on autopilot, quick or deep, with your starters or the best allowed on each level. Nothing is scored or saved, and the game menu pauses it
+- Discovers new words for the rank that asks for them, in easy levels one after the other. Progress is saved
 - Asks for a second click before a batch on a game version that hasn't been checked
 - Up to six batches from one click, and optionally quitting the game when they are done
 - For tests: play each level twice to compare targeting, starters, search depth, early wood, early income or practice battles, or draw Nearest or Strongest by chance for each wave
@@ -68,7 +70,7 @@
 - Panels stop at the edge of the screen and scroll
 - Rebindable keys and draggable windows
 - Clicks and scrolling on a window don't reach the map behind it
-- Main menu art: BabbleRack's own pictures on the game's main menu (off by default)
+- Main menu art: BabbleRack's own pictures and version on the game's main menu (off by default)
 
 ## Companion app
 - Runs: every recorded wave, with forecast against real result, including what each tower did, what was earned and spent, and how close your buildings came to falling
