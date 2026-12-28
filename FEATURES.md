@@ -1,13 +1,13 @@
 # Feature list
 
-"Mod" means BabbleRack 3.9.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 3.9.1. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
 - Ghost buildings on the board and a numbered plan panel
 - No priority to set: the solver decides what matters in each position
 - Ticks off steps as you follow a plan, and keeps it while you move, type or fight
-- Deep search by default: after the quick plan it checks up to about two million moves, or as many as it likes with **deepest**, with progress, time left and the best plan so far. It stops when you act, and a button switches back to quick
+- Deep search by default: after the quick plan it checks up to about five million moves, or as many as it likes with **deepest**, with progress, time left and the best plan so far. It stops when you act, and a button switches back to quick
 - Mastery challenges: in a level started for one, plans work toward its major quest or score, including words that are only made and not placed
 - Plays the way that won the most simulated levels, with nothing to switch on: wood counts for more in waves 1 to 3, harvesting counts for far more in the first waves, and plans count on towers aiming at bosses, minibosses and elites first
 - The best three plans fight a practice battle in the simulator, and the one that does best is recommended. Every plan on screen shows its result
