@@ -1,6 +1,6 @@
 # Feature list
 
-"Mod" means BabbleRack 3.12.2. "Web app" means the final legacy release.
+"Mod" means BabbleRack 3.13.0. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
@@ -55,7 +55,7 @@
 - Autopilot for the rest of a level, with quick, deep or deepest search (F5 stops it), and on into endless mode after a win if you want; it says what it is waiting for
 - Targeting: the autopilot sets every tower to Strongest (bosses, minibosses and elites first), and Play sets the towers it places
 - Stops before a wave that would probably kill a helpless civilian, and when a wave goes on for ten minutes
-- Batch runs: 1 to 100 random levels on autopilot, quick or deep, with your starters or the best allowed on each level. Nothing is scored or saved, and the game menu pauses it
+- Batch runs: 1 to 100 random levels on autopilot, quick or deep, with your starters or the best allowed on each level. Nothing is scored or saved unless you turn on `Send scores`, and the game menu pauses it
 - Discovers new words for the rank that asks for them, in easy levels one after the other. Progress is saved
 - Asks for a second click before a batch on a game version that hasn't been checked
 - Up to six batches from one click, and optionally quitting the game when they are done
