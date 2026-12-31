@@ -1,6 +1,6 @@
 # Feature list
 
-"Mod" means BabbleRack 3.14.0. "Web app" means the final legacy release.
+"Mod" means BabbleRack 3.14.1. "Web app" means the final legacy release.
 
 ## Mod: planning
 - Finds turns from the live rack, board, resources, wave, relics, talents and drafts
